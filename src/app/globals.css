@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #FAFAFA;
+  --foreground: #111827;
+}
+
+.dark {
+  --background: #0A0A0A; /* Deep, neutral dark (Vercel style) */
+  --foreground: #EDEDED; /* Crisp, low-strain white */
+}
+
+body {
+  font-family: var(--font-lexend), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background-color: var(--background);
+  color: var(--foreground);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-sans {
+  font-family: var(--font-lexend), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+}
+
+.font-display {
+  font-family: var(--font-lexend), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+}
+
+.font-mono {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace !important;
+}
+
+/* Custom Scrollbar for inner components */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #E5E7EB;
+  border-radius: 4px;
+}
+.dark .custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #333333; 
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #D1D5DB;
+}
+.dark .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #444444; 
+}
+
+/* View Transitions for Theme Toggle */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) {
+  z-index: 1;
+}
+::view-transition-new(root) {
+  z-index: 9999;
+}
+.dark::view-transition-old(root) {
+  z-index: 9999;
+}
+.dark::view-transition-new(root) {
+  z-index: 1;
+}
+
+/* ─── Print styles ──────────────────────────────────────────────────────────
+ * Used when a recruiter opens /p/[username]?export=true and the page calls
+ * window.print() (gated by tier in BentoGrid). The goal: produce a clean,
+ * shareable PDF — no nav, no footer, no live interactive elements, no dark
+ * background.
+ */
+@media print {
+  /* Force light mode for print regardless of user preference. Dark PDFs
+   * waste ink and look unprofessional when forwarded inside a hiring team. */
+  :root {
+    --background: #ffffff;
+    --foreground: #111827;
+    color-scheme: light;
+  }
+  .dark {
+    --background: #ffffff;
+    --foreground: #111827;
+  }
+  html, body {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+
+  /* Strip everything not relevant to a printed report. */
+  nav,
+  header,
+  footer,
+  [role="banner"],
+  [role="navigation"],
+  [aria-label="Cookie consent"],
+  [data-sonner-toaster],
+  button,
+  a[href^="mailto:"],
+  .no-print {
+    display: none !important;
+  }
+
+  /* Layout: full-width content, no shadows or rounded corners (browsers
+   * sometimes drop borders mid-page-break otherwise). */
+  main {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+  .max-w-6xl,
+  .max-w-4xl,
+  .max-w-3xl,
+  .max-w-2xl {
+    max-width: 100% !important;
+  }
+  .shadow-sm,
+  .shadow-md,
+  .shadow-lg,
+  .shadow-xl,
+  .shadow-2xl {
+    box-shadow: none !important;
+  }
+  /* Cards stay outlined for print legibility. */
+  [class*="rounded-"] {
+    page-break-inside: avoid;
+  }
+
+  /* Hyperlinks: print the URL inline so the PDF is self-contained. */
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.85em;
+    color: #6b7280;
+  }
+}
+
